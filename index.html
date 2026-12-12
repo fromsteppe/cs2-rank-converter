@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Convert CS2 Premier rating to FACEIT Elo and back, see where you rank and what to work on next." />
+    <title>CS2 Rank Converter — Premier ⇄ FACEIT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <h1 class="wordmark">Rank converter</h1>
+        <div class="switch" role="group" aria-label="Convert from">
+          <button type="button" data-mode="premier" aria-pressed="true">Premier to FACEIT</button>
+          <button type="button" data-mode="faceit" aria-pressed="false">FACEIT to Premier</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="converter" aria-label="Converter">
+          <div class="readout readout-input">
+            <label class="readout-label" for="value-input" id="input-label">Your Premier rating</label>
+            <input id="value-input" class="readout-value" type="number" inputmode="numeric" autocomplete="off" />
+            <p class="badge" id="input-badge"></p>
+          </div>
+          <div class="readout readout-output" aria-live="polite">
+            <p class="readout-label" id="output-label">Estimated FACEIT Elo</p>
+            <p class="readout-value" id="output-value"></p>
+            <p class="badge" id="output-badge"></p>
+          </div>
+          <div class="controls">
+            <input id="value-range" type="range" aria-labelledby="input-label" />
+            <div class="presets" id="presets" aria-label="Quick values"></div>
+          </div>
+        </section>
+
+        <section class="standing" aria-labelledby="standing-heading">
+          <div class="standing-head">
+            <h2 id="standing-heading">Where you stand</h2>
+            <p class="standing-top" id="top-share"></p>
+            <p class="standing-note" id="better-than"></p>
+          </div>
+          <div class="distribution" id="distribution" aria-hidden="true">
+            <div class="distribution-bar" id="distribution-bar"></div>
+            <div class="distribution-marker" id="distribution-marker"></div>
+          </div>
+          <p class="distribution-caption">Bar width follows the share of active Premier players in each tier.</p>
+        </section>
+
+        <section class="tips" aria-labelledby="tips-heading">
+          <h2 id="tips-heading"></h2>
+          <ul class="tips-grid" id="tips-list"></ul>
+        </section>
+      </main>
+
+      <footer class="footnote">
+        <p>
+          Estimates only. Valve and FACEIT don’t publish an official conversion; these numbers come from a
+          community-calibrated mapping that you can tune in <code>src/data/rankMapping.ts</code>.
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
